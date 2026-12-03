@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 import os
@@ -117,6 +117,11 @@ async def favicon_ico():
 @app.get("/favicon.png", include_in_schema=False)
 async def favicon_png():
     return FileResponse(os.path.join(STATIC_DIR, "favicon.png"), media_type="image/png")
+
+@app.get("/.well-known/openai-apps-challenge", response_class=PlainTextResponse, include_in_schema=False)
+async def openai_apps_challenge():
+    """Serves the exact OpenAI Apps domain ownership verification token."""
+    return PlainTextResponse(content="F354Ske6IsOw9JLDFJjiubmF2Jt4FnVuwzHaZeB3Xzg", media_type="text/plain")
 
 @app.get("/.well-known/ai-plugin.json", include_in_schema=False)
 async def ai_plugin_json():
