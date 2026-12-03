@@ -137,7 +137,7 @@ async def get_fare_and_ticketing_info(
         read_only_hint=False,
         destructive_hint=False,
         idempotent_hint=False,
-        open_world_hint=False
+        open_world_hint=True
     )
 )
 async def suggest_colloquial_tag(
